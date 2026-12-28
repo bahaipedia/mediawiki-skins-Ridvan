@@ -51,7 +51,7 @@
 	#mw-content-text {
 		/* 1. Top Search Form, Results Count & AdvancedSearch */
 		.mw-search-form-wrapper {
-			margin-bottom: 1.25rem;
+			margin-bottom: 1rem;
 		}
 
 		#mw-search-top-table {
@@ -67,6 +67,13 @@
 				width: auto;
 				max-width: none;
 				margin: 0;
+
+				> .oo-ui-fieldLayout-body,
+				.oo-ui-fieldLayout-field,
+				.oo-ui-textInputWidget {
+					max-width: none;
+					width: 100%;
+				}
 			}
 
 			.results-info {
@@ -83,7 +90,10 @@
 
 		.mw-search-profile-tabs,
 		.mw-advancedSearch-container,
+		.mw-advancedSearch-container > *,
 		.mw-advancedSearch-expandablePane,
+		.mw-advancedSearch-expandablePane-button,
+		.mw-advancedSearch-expandablePane-pane,
 		.mw-advancedSearch-fieldContainer,
 		.mw-advancedSearch-namespace-selection {
 			max-width: none;
@@ -103,7 +113,7 @@
 		.mw-search-results-info {
 			float: none;
 			width: 100%;
-			margin-bottom: 0.5rem;
+			margin-bottom: 0.25rem;
 
 			p {
 				margin: 0.25rem 0 0.5rem;
@@ -118,14 +128,12 @@
 		.mw-search-pager-top,
 		.mw-search-pager-bottom {
 			.cdx-table-pager {
-				padding: 0.65rem 0;
-				border-top: 1px solid @border-color-base;
-				border-bottom: 1px solid @border-color-base;
+				padding: 0.4rem 0;
 			}
 		}
 
 		.mw-search-pager-top {
-			margin: 0.75rem 0 1.25rem;
+			margin: 0.5rem 0 1rem;
 		}
 
 		.mw-search-pager-bottom {
@@ -145,14 +153,11 @@
 
 			li.mw-search-result {
 				list-style: none;
-				margin: 0 0 1.15rem;
-				padding: 0 0 1.15rem;
-				border-bottom: 1px solid @border-color-base;
+				margin: 0 0 1.4rem;
+				padding: 0;
 
 				&:last-child {
-					border-bottom: 0;
 					margin-bottom: 0;
-					padding-bottom: 0;
 				}
 			}
 
@@ -161,14 +166,14 @@
 				line-height: 1.35;
 
 				a {
-					font-size: 1.1rem;
+					font-size: 1.12rem;
 					font-weight: 500;
 				}
 			}
 
 			.searchresult {
 				margin: 0.2rem 0 0.35rem;
-				line-height: 1.5;
+				line-height: 1.55;
 			}
 
 			.searchmatch {
@@ -223,8 +228,7 @@
 				font-size: 1.05rem;
 				font-weight: 600;
 				border-top: 0;
-				border-bottom: 1px solid @border-color-base;
-				padding: 0 0 0.6rem;
+				padding: 0;
 				margin: 0 0 0.85rem;
 
 				.oo-ui-iconElement-icon {
@@ -246,12 +250,10 @@
 
 			.iw-result__footer {
 				margin-top: 0.75rem;
-				padding-top: 0.6rem;
-				border-top: 1px solid @border-color-base;
 				font-size: 0.9rem;
 			}
 
-			@media only screen and ( min-width: @min-width-breakpoint-tablet ) {
+			@media ( min-width: @min-width-breakpoint-tablet ) {
 				display: grid;
 				grid-template-columns: minmax( 0, 1fr ) 300px;
 				grid-template-rows: auto auto 1fr auto;
@@ -286,7 +288,7 @@
 					grid-column: 2;
 					grid-row: 2 / span 3;
 					width: auto;
-					margin: 0.75rem 0 0;
+					margin: 0.5rem 0 0;
 				}
 			}
 		}
